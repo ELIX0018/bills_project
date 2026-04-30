@@ -2,6 +2,8 @@ import { createApp } from 'vue'
 import { createPinia } from 'pinia'
 import App from './App.vue'
 import router from './router'
+import { setupApiInterceptors } from './services/api'
+import { useUserStore } from './stores/user'
 import { 
   Button, 
   Form, 
@@ -31,9 +33,13 @@ import 'vant/lib/index.css'
 import './styles/index.less'
 
 const app = createApp(App)
+const pinia = createPinia()
 
-app.use(createPinia())
+app.use(pinia)
 app.use(router)
+
+const userStore = useUserStore()
+setupApiInterceptors(userStore)
 
 app.use(Button)
 app.use(Form)
