@@ -277,7 +277,8 @@ const startSpin = () => {
       requestAnimationFrame(animate)
     } else {
       spinning.value = false
-      resultText.value = displayOptions.value[targetIndex]
+      const correctedIndex = (targetIndex - 1 + displayOptions.value.length) % displayOptions.value.length
+      resultText.value = displayOptions.value[correctedIndex]
       showResult.value = true
     }
   }
