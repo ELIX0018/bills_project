@@ -4,7 +4,6 @@ import App from './App.vue'
 import router from './router'
 import { 
   Button, 
-  Input, 
   Form, 
   Field, 
   Toast, 
@@ -25,7 +24,8 @@ import {
   ActionSheet,
   Divider,
   Empty,
-  Loading
+  Loading,
+  Icon
 } from 'vant'
 import 'vant/lib/index.css'
 import './styles/index.less'
@@ -36,7 +36,6 @@ app.use(createPinia())
 app.use(router)
 
 app.use(Button)
-app.use(Input)
 app.use(Form)
 app.use(Field)
 app.use(Toast)
@@ -58,5 +57,6 @@ app.use(ActionSheet)
 app.use(Divider)
 app.use(Empty)
 app.use(Loading)
+app.use(Icon)
 
 app.mount('#app')
